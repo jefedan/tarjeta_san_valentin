@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Tarjeta de San Valentín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe6f0 50%, #ffd4e5 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Partículas de fondo flotantes */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .heart-particle {
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .flower-particle {
+            font-size: 1.2rem;
+            opacity: 0.5;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-40px) translateX(-10px); }
+            75% { transform: translateY(-20px) translateX(10px); }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            width: 500px;
+            max-width: 90vw;
+            perspective: 1000px;
+            margin: auto;
+        }
+
+        /* Tarjeta */
+        .card {
+            background: linear-gradient(135deg, #fff9fc 0%, #fff5fb 100%);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.25),
+                        0 0 0 1px rgba(255, 192, 203, 0.3);
+            backdrop-filter: blur(10px);
+            animation: cardAppear 0.8s ease-out forwards;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-height: none;
+            will-change: transform;
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Decoraciones de esquinas */
+        .corner-flower {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.4;
+            animation: rotate 20s linear infinite;
+        }
+
+        .corner-flower.top-left {
+            top: 10px;
+            left: 10px;
+            animation-direction: reverse;
+        }
+
+        .corner-flower.top-right {
+            top: 10px;
+            right: 10px;
+        }
+
+        .corner-flower.bottom-left {
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .corner-flower.bottom-right {
+            bottom: 10px;
+            right: 10px;
+            animation-direction: reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Título */
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #d63384;
+            margin-bottom: 10px;
+            animation: titleGlow 2s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(214, 51, 132, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(214, 51, 132, 0.6); }
+        }
+
+        /* Subtítulo */
+        .subtitle {
+            color: #c2185b;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Decoración de línea */
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+            margin: 20px auto;
+        }
+
+        /* Mensaje */
+        .message {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 25px 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sección del reproductor */
+        .music-section {
+            margin: 40px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.1), rgba(255, 182, 193, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(255, 105, 180, 0.2);
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            opacity: 0;
+            scroll-margin-top: 50px;
+        }
+
+        .music-label {
+            color: #d63384;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .music-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ff69b4;
+            border-radius: 15px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            color: #333;
+            background: white;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .music-input:focus {
+            outline: none;
+            border-color: #d63384;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+            background: #fff5fb;
+        }
+
+        .music-input::placeholder {
+            color: #ccc;
+        }
+
+        .player-container {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        audio {
+            width: 100%;
+            height: 40px;
+            border-radius: 10px;
+            accent-color: #d63384;
+        }
+
+        /* Scroll personalizado mejorado */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, rgba(255, 192, 203, 0.1), rgba(255, 182, 193, 0.2));
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff69b4, #d63384);
+            border-radius: 10px;
+            border: 3px solid rgba(255, 250, 250, 0.8);
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #d63384, #c2185b);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+            border: 3px solid rgba(255, 250, 250, 1);
+        }
+
+        ::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(180deg, #c2185b, #a01847);
+            box-shadow: 0 0 25px rgba(214, 51, 132, 0.7);
+        }
+
+        /* Firefox */
+        * {
+            scrollbar-color: #ff69b4 rgba(255, 105, 180, 0.1);
+            scrollbar-width: thin;
+        }
+
+        .song-name {
+            color: #d63384;
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* Botones */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            animation: fadeInUp 1s ease-out 0.7s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.3s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff69b4, #d63384);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+        }
+
+        .btn-yes:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            color: #666;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #e8e8e8, #d8d8d8);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-no:active {
+            transform: translateY(-1px);
+        }
+
+        /* Modal de respuesta positiva */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff9fc, #fff5fb);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotateZ(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateZ(0deg);
+            }
+        }
+
+        .modal-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 0.8s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .modal-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .modal-subtitle {
+            color: #c2185b;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .confetti-item {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+        }
+
+        /* Corazones flotantes de fondo */
+        .background-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart-float {
+            position: absolute;
+            color: #ffb6c1;
+            opacity: 0.3;
+            animation: heartFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) scale(0.5);
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) translateX(20px) scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 15px;
+                padding-top: 30px;
+                padding-bottom: 30px;
+            }
+
+            .card {
+                padding: 40px 25px;
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .corner-flower {
+                font-size: 2rem;
+            }
+
+            .music-section {
+                margin: 30px 0;
+                padding: 20px;
+            }
+
+            iframe {
+                height: 200px !important;
+            }
+        }
+
+        /* Animación suave al entrar en viewport */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-hearts" id="backgroundHearts"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="corner-flower top-left">🌹</div>
+            <div class="corner-flower top-right">🌸</div>
+            <div class="corner-flower bottom-left">🌺</div>
+            <div class="corner-flower bottom-right">🌷</div>
+
+            <div class="title">❤️ Nelly ❤️</div>
+            <div class="subtitle">Feliz San Valentín!</div>
+            <div class="divider"></div>
+
+            <p class="message">
+                En este día tan especial, solo quería decirte que eres alguien importante para mí. 💕 Y que siempre me pareciste una chica genial, se que no nos conocemos aun, pero me gustaria mucho poder salir contigo un dia de estos, y bueno este es un regalo especial que hice para ti.
+            </p>
+
+            <div class="music-section">
+                <div class="music-label">🎬 Un video especial para ti</div>
+                <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);">
+                    <iframe 
+                        src="https://drive.google.com/file/d/1lb0J52Etixcoe5iiVrLUAliDS8mRHyVP/preview" 
+                        width="100%" 
+                        height="300" 
+                        style="border: none; border-radius: 15px;"
+                        allow="autoplay">
+                    </iframe>
+                </div>
+                <div class="song-name" id="songName">🎬 Video listo para reproducir</div>
+            </div>
+
+            <p class="message" style="font-size: 1.2rem; font-weight: 600; color: #d63384;">
+                ¿Quieres ser mi valentín? 💝
+            </p>
+
+            <div class="button-group">
+                <button class="btn btn-yes" id="yesBtn">Sí ❤️</button>
+                <button class="btn btn-no" id="noBtn">No 💔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de respuesta positiva -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-emoji">💝</div>
+            <div class="modal-text">¡SIII!</div>
+            <div class="modal-subtitle">Eres increíble 💕</div>
+            <p style="color: #888; font-size: 1rem; line-height: 1.6;">
+                Gracias! espero este mensaje haya podido alegrar tu dia. Estoy muy contento de poder compartir esta tarjeta virtual contigo y espero que podamos reunirnos pronto. Atte: Dan 🌹✨
+            </p>
+            <button class="btn btn-yes" style="margin-top: 20px;" onclick="location.reload()">
+                Volver ❤️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas de fondo al cargar
+        function createBackgroundHearts() {
+            const container = document.getElementById('backgroundHearts');
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+
+        // Video de Google Drive integrado directamente en HTML
+        // No se necesita código JavaScript adicional
+
+        // Botones
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const successModal = document.getElementById('successModal');
+
+        yesBtn.addEventListener('click', function() {
+            successModal.style.display = 'flex';
+            createConfetti();
+            playSuccess();
+        });
+
+        noBtn.addEventListener('click', function() {
+            noBtn.textContent = 'Estoy seguro 😅';
+            noBtn.style.background = 'linear-gradient(135deg, #ffc0cb, #ffb6c1)';
+            
+            setTimeout(() => {
+                noBtn.textContent = 'Déjame intentar de nuevo 🥺';
+                noBtn.style.background = 'linear-gradient(135deg, #ffb6c1, #ff69b4)';
+                noBtn.style.color = 'white';
+            }, 1500);
+
+            setTimeout(() => {
+                noBtn.textContent = 'No 💔';
+                noBtn.style.background = 'linear-gradient(135deg, #f0f0f0, #e0e0e0)';
+                noBtn.style.color = '#666';
+            }, 3000);
+        });
+
+        // Confeti
+        function createConfetti() {
+            const emojis = ['❤️', '💕', '💖', '💗', '🌹', '🌸', '💝'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-item';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -20 + 'px';
+                confetti.style.animation = `fall ${2 + Math.random() * 2}s ease-out forwards`;
+                confetti.style.transform = `rotateZ(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    opacity: 0;
+                    transform: translateY(100vh) rotateZ(720deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Sonido de éxito (usando Web Audio API)
+        function playSuccess() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [523.25, 659.25, 783.99]; // Do, Mi, Sol
+                
+                notes.forEach((freq, index) => {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    
+                    osc.start(audioContext.currentTime + index * 0.1);
+                    osc.stop(audioContext.currentTime + 0.2 + index * 0.1);
+                });
+            } catch (e) {
+                console.log('No se pudo reproducir sonido');
+            }
+        }
+
+        // Inicializar
+        createBackgroundHearts();
+
+        // Animación mejorada de la tarjeta al mover el mouse (solo en desktop)
+        if (window.innerWidth > 768) {
+            const card = document.querySelector('.card');
+            
+            document.addEventListener('mousemove', function(e) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                const rotateX = -y * 0.015;
+                const rotateY = x * 0.015;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+            });
+
+            document.addEventListener('mouseleave', function() {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+
+            card.style.transition = 'transform 0.1s ease-out';
+        }
+    </script>
+</body>
+</html>
